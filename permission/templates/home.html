@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<h2>Welcome{% if user.is_authenticated %}, {{ user.username }}{% endif %}!</h2>
+
+{% if user.is_authenticated %}
+    <p>You are logged in. Test the permission-protected views below:</p>
+    <br>
+    <a href="{% url 'article_list' %}" class="btn">View Articles</a>
+    <a href="{% url 'delete_article' pk=1 %}" class="btn btn-danger">Delete Article (pk=1)</a>
+
+    <br><br>
+    <h3>Your Permissions:</h3>
+    <ul>
+        {% for perm in perms %}
+            {% if perm %}
+                <li>{{ perm }}</li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+
+    <p style="margin-top: 15px;">
+        <strong>Has article.view_article:</strong> {{ perms.article.view_article }}<br>
+        <strong>Has article.delete_article:</strong> {{ perms.article.delete_article }}<br>
+        <strong>Has article.add_article:</strong> {{ perms.article.add_article }}<br>
+        <strong>Has article.change_article:</strong> {{ perms.article.change_article }}
+    </p>
+
+    <br>
+    <a href="{% url 'logout' %}" class="btn">Logout</a>
+{% else %}
+    <p>Please <a href="{% url 'login' %}">login</a> to test permissions.</p>
+{% endif %}
+{% endblock %}
